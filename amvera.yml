@@ -1,0 +1,24 @@
+version: "1"
+
+services:
+  medgard-bot:
+    runtime: python
+    build:
+      context: .
+      python_version: "3.11"
+      requirements: "requirements.txt"
+    run:
+      command: "python bot_medgard.py"
+      env:
+        BOT_TOKEN: "${BOT_TOKEN}"
+        DB_PATH: "doctors.db"
+    files:
+      - bot_medgard.py
+      - doctors.db
+      - .env
+      - requirements.txt
+    resources:
+      cpu: "0.2"
+      memory: "256Mi"
+    network:
+      outbound: true
